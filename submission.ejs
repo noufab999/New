@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><title>النتيجة</title></head>
+<body>
+  <h1>نتيجة الطالب: <%= submission.student_name %></h1>
+  <p>الاختبار: <%= submission.test_title %></p>
+  <p>المعلم: <%= submission.teacher_name %></p>
+  <p>الدرجة الكلية: <%= submission.score %></p>
+  <h2>تفاصيل الإجابات</h2>
+  <ul>
+    <% answers.forEach(a => { %>
+      <li><%= a.question_text %> — إجابة: <%= a.choice_text || a.text_answer %> — نقاط: <%= a.points_awarded %></li>
+    <% }) %>
+  </ul>
+  <footer>
+    <p>© أ/ نوف الحربي — للتواصل: <a href="mailto:nouf999999@gmail.com">nouf999999@gmail.com</a></p>
+  </footer>
+</body>
+</html>
